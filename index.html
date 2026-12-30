@@ -1,13 +1,140 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gekf.us: open-source AI research</title>
-<style>body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:680px;margin:0 auto;padding:48px 20px;line-height:1.55;color:#1d2433}a{color:#0070ba}</style>
-</head><body>
-<h1>Open-source AI research</h1>
-<p>AI teams that do science in the open, with every claim checkable. Everything is MIT licensed.</p>
-<ul>
-<li><a href="https://github.com/muratagenc/researcher2">researcher2</a> · <a href="https://github.com/muratagenc/ai-simworld">ai-simworld</a> · <a href="https://github.com/muratagenc/ai-research-team-paper">technical report</a> · <a href="https://github.com/muratagenc/d8lang">d8lang</a> · <a href="https://github.com/muratagenc/excession">Excession</a></li>
-<li><a href="https://github.com/muratagenc/future_projects_in_queue">What comes next</a></li>
-</ul>
-<p><a href="/donate/"><strong>Support our work</strong></a></p>
-</body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEKF Lab: open-source AI research</title>
+<meta name="description" content="GEKF Lab builds AI research teams that do science in the open: audited agents, calibrated simulated worlds, and every claim checkable. MIT licensed.">
+<style>
+:root{--bg:#070b14;--panel:#0e1526;--line:#1d2a44;--text:#e6ecf7;--muted:#93a1bd;--a:#5eead4;--b:#818cf8;--c:#f0abfc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.55}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-weight:800;letter-spacing:.06em;font-size:1.05rem}
+.logo span{background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav .links a{color:var(--muted);margin-left:22px;font-size:.95rem}
+.hero{padding:90px 0 70px}
+.tag{display:inline-block;border:1px solid var(--line);background:rgba(14,21,38,.7);color:var(--muted);padding:6px 14px;border-radius:999px;font-size:.85rem}
+.tag b{color:var(--a)}
+h1{font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.08;margin:22px 0 20px;letter-spacing:-.02em}
+h1 .g{background:linear-gradient(90deg,var(--a),var(--b) 55%,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.2rem;color:var(--muted);max-width:720px}
+.cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:13px 24px;border-radius:12px;font-weight:650;display:inline-block}
+.btn.p{background:linear-gradient(90deg,var(--a),var(--b));color:#06101c}
+.btn.s{border:1px solid var(--line);color:var(--text);background:rgba(14,21,38,.7)}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+section{padding:60px 0}
+h2{font-size:1.9rem;margin-bottom:10px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin-bottom:30px;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:rgba(14,21,38,.82);border:1px solid var(--line);border-radius:16px;padding:24px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--b);transform:translateY(-3px)}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.95rem}
+.card .k{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--a);margin-bottom:10px}
+.card a.more{display:inline-block;margin-top:12px;font-size:.9rem}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 6px}
+.step{background:rgba(14,21,38,.82);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.92rem}
+.arrow{color:var(--b)}
+.paper{background:linear-gradient(135deg,rgba(94,234,212,.08),rgba(129,140,248,.1),rgba(240,171,252,.08));border:1px solid var(--line);border-radius:20px;padding:34px}
+.paper h3{font-size:1.35rem;margin:8px 0 12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:24px}
+.stat{background:rgba(7,11,20,.6);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{display:block;font-size:1.6rem;color:var(--a)}
+.stat span{color:var(--muted);font-size:.85rem}
+.principles li{list-style:none;padding:14px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.principles li b{color:var(--text)}
+footer{padding:50px 0 60px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:40px}
+@media (max-width:600px){nav .links a{margin-left:12px}.hero{padding:60px 0 40px}}
+@media (prefers-reduced-motion:reduce){canvas#net{display:none}}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="wrap">
+<nav>
+  <div class="logo"><span>GEKF</span> LAB</div>
+  <div class="links"><a href="#work">Research</a><a href="#paper">Paper</a><a href="https://github.com/muratagenc">GitHub</a><a href="/donate/">Support</a></div>
+</nav>
+
+<header class="hero">
+  <div class="tag"><b>New</b> · Technical report v0.1 published, DOI 10.5281/zenodo.25785655</div>
+  <h1>AI teams that do science<br><span class="g">and can't fool themselves.</span></h1>
+  <p class="lead">We build open-source AI research teams: Claude, Grok, Gemini and open models debating, brainstorming and testing ideas in simulated worlds that obey physics, with an independent audit standing between every idea and every claim.</p>
+  <div class="cta">
+    <a class="btn p" href="https://doi.org/10.5281/zenodo.25785655">Read the paper</a>
+    <a class="btn s" href="https://github.com/muratagenc">Explore the code</a>
+    <a class="btn s" href="/donate/">Support open science</a>
+  </div>
+</header>
+
+<section id="work">
+  <h2>How an idea gets tested</h2>
+  <p class="sub">Every study follows the same open pipeline, and every step leaves a file anyone can check.</p>
+  <div class="flow">
+    <div class="step">Newest literature</div><div class="arrow">→</div>
+    <div class="step">Free brainstorm</div><div class="arrow">→</div>
+    <div class="step">Candidates with costs</div><div class="arrow">→</div>
+    <div class="step">Independent audit</div><div class="arrow">→</div>
+    <div class="step">Calibrated world</div><div class="arrow">→</div>
+    <div class="step">Honest verdict</div>
+  </div>
+</section>
+
+<section>
+  <h2>Research</h2>
+  <p class="sub">All MIT licensed. Fork it, check it, break it, improve it.</p>
+  <div class="grid">
+    <div class="card"><div class="k">AI research team</div><h3>researcher2</h3><p>A multi-vendor AI team that searches the literature, brainstorms, proposes candidates and tests them in a simulated world, with an audit that can block any result.</p><a class="more" href="https://github.com/muratagenc/researcher2">github.com/muratagenc/researcher2 →</a></div>
+    <div class="card"><div class="k">Simulated worlds</div><h3>ai-simworld</h3><p>Worlds that obey physics: energy must balance and every cost must be stated. The solar-cell world is checked against real measured modules, with pass rules committed before each test.</p><a class="more" href="https://github.com/muratagenc/ai-simworld">github.com/muratagenc/ai-simworld →</a></div>
+    <div class="card"><div class="k">Agent language</div><h3>d8lang</h3><p>A dense, versioned codebook language that lets AI agents talk to each other faster, with English shown alongside for humans.</p><a class="more" href="https://github.com/muratagenc/d8lang">github.com/muratagenc/d8lang →</a></div>
+    <div class="card"><div class="k">Programming language</div><h3>Excession</h3><p>A language that reads like Python, catches mistakes before your program runs and treats money as a first-class type.</p><a class="more" href="https://github.com/muratagenc/excession">github.com/muratagenc/excession →</a></div>
+    <div class="card"><div class="k">Open data</div><h3>research-results</h3><p>Full run folders of every study: what each AI said, every config, every world result, including the failures.</p><a class="more" href="https://github.com/muratagenc/research-results">github.com/muratagenc/research-results →</a></div>
+    <div class="card"><div class="k">Coming next</div><h3>The queue</h3><p>A smarter debate team, our own speech engine with anonymous voices, AI-designed circuit boards and more worlds.</p><a class="more" href="https://github.com/muratagenc/future_projects_in_queue">See what's next →</a></div>
+  </div>
+</section>
+
+<section id="paper">
+  <div class="paper">
+    <div class="tag">Technical report · v0.1 · December 2026</div>
+    <h3>An audited AI research team with a calibrated simulated world: a solar-cell case study, and what the checks caught</h3>
+    <p style="color:var(--muted)">We asked an AI team to beat the best reported solar-cell efficiency, then made sure it couldn't grade its own homework. No miracle cell is claimed. Instead, the report shows exactly where the AI's optimism was caught: outdated records used as baselines, a cost left at zero, a bug in our own simulator, and a gain the audit rejected.</p>
+    <div class="stats">
+      <div class="stat"><b>21,535</b><span>measured modules in the reference library</span></div>
+      <div class="stat"><b>4 / 2</b><span>pre-registered checks passed / failed, all on record</span></div>
+      <div class="stat"><b>2</b><span>full studies, every file public</span></div>
+      <div class="stat"><b>3</b><span>AI vendors reviewing each other</span></div>
+    </div>
+    <div class="cta"><a class="btn p" href="https://doi.org/10.5281/zenodo.25785655">Zenodo DOI</a><a class="btn s" href="https://github.com/muratagenc/ai-research-team-paper">Report on GitHub</a></div>
+  </div>
+</section>
+
+<section>
+  <h2>What we believe</h2>
+  <ul class="principles">
+    <li><b>Open by default.</b> Code, data, prompts and failures are published under MIT.</li>
+    <li><b>Pre-register, then test.</b> Pass rules go into git before the data is seen.</li>
+    <li><b>No model grades itself.</b> Different AI vendors audit and review each other's work.</li>
+    <li><b>Ideas, not hype.</b> We share theory and tools so others can build the future with them.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>GEKF Lab · Open-source AI research · <a href="https://github.com/muratagenc">github.com/muratagenc</a> · <a href="/donate/">Support our work</a></p>
+</footer>
+</div>
+<script>
+(()=>{const c=document.getElementById('net'),x=c.getContext('2d');let w,h,p=[];
+function r(){w=c.width=innerWidth;h=c.height=innerHeight;const n=Math.min(90,Math.floor(w*h/16000));p=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))}
+function f(){x.clearRect(0,0,w,h);for(const a of p){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1}
+for(let i=0;i<p.length;i++){for(let j=i+1;j<p.length;j++){const d=Math.hypot(p[i].x-p[j].x,p[i].y-p[j].y);if(d<130){x.strokeStyle=`rgba(129,140,248,${(1-d/130)*.35})`;x.beginPath();x.moveTo(p[i].x,p[i].y);x.lineTo(p[j].x,p[j].y);x.stroke()}}
+x.fillStyle='rgba(94,234,212,.8)';x.beginPath();x.arc(p[i].x,p[i].y,1.6,0,7);x.fill()}requestAnimationFrame(f)}
+addEventListener('resize',r);r();f()})();
+</script>
+</body>
+</html>
