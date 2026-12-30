@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Murat A. Genc · GEKF Lab</title>
+<meta name="description" content="Murat A. Genc: computer science educator and AI researcher, founder of GEKF Lab.">
+<style>
+:root{--bg:#070b14;--panel:#0e1526;--line:#1d2a44;--text:#e6ecf7;--muted:#93a1bd;--a:#5eead4;--b:#818cf8;--c:#f0abfc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.55}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-weight:800;letter-spacing:.06em;font-size:1.05rem}
+.logo span{background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav .links a{color:var(--muted);margin-left:22px;font-size:.95rem}
+.hero{padding:90px 0 70px}
+.tag{display:inline-block;border:1px solid var(--line);background:rgba(14,21,38,.7);color:var(--muted);padding:6px 14px;border-radius:999px;font-size:.85rem}
+.tag b{color:var(--a)}
+h1{font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.08;margin:22px 0 20px;letter-spacing:-.02em}
+h1 .g{background:linear-gradient(90deg,var(--a),var(--b) 55%,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.2rem;color:var(--muted);max-width:720px}
+.cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:13px 24px;border-radius:12px;font-weight:650;display:inline-block}
+.btn.p{background:linear-gradient(90deg,var(--a),var(--b));color:#06101c}
+.btn.s{border:1px solid var(--line);color:var(--text);background:rgba(14,21,38,.7)}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+section{padding:60px 0}
+h2{font-size:1.9rem;margin-bottom:10px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin-bottom:30px;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:rgba(14,21,38,.82);border:1px solid var(--line);border-radius:16px;padding:24px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--b);transform:translateY(-3px)}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.95rem}
+.card .k{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--a);margin-bottom:10px}
+.card a.more{display:inline-block;margin-top:12px;font-size:.9rem}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 6px}
+.step{background:rgba(14,21,38,.82);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.92rem}
+.arrow{color:var(--b)}
+.paper{background:linear-gradient(135deg,rgba(94,234,212,.08),rgba(129,140,248,.1),rgba(240,171,252,.08));border:1px solid var(--line);border-radius:20px;padding:34px}
+.paper h3{font-size:1.35rem;margin:8px 0 12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:24px}
+.stat{background:rgba(7,11,20,.6);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{display:block;font-size:1.6rem;color:var(--a)}
+.stat span{color:var(--muted);font-size:.85rem}
+.principles li{list-style:none;padding:14px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.principles li b{color:var(--text)}
+footer{padding:50px 0 60px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:40px}
+@media (max-width:600px){nav .links a{margin-left:12px}.hero{padding:60px 0 40px}}
+@media (prefers-reduced-motion:reduce){canvas#net{display:none}}
+
+.tl li{list-style:none;padding:16px 0;border-bottom:1px solid var(--line)}
+.tl b{display:block}.tl span{color:var(--muted);font-size:.93rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="wrap">
+<nav>
+  <div class="logo"><a href="/" style="color:inherit"><span>GEKF</span> LAB</a></div>
+  <div class="links"><a href="/#work">Research</a><a href="/#paper">Paper</a><a href="/about/">About</a><a href="/donate/">Support</a></div>
+</nav>
+
+<header class="hero" style="padding-bottom:30px">
+  <div class="tag"><b>About</b> · Founder of GEKF Lab</div>
+  <h1>Murat A. Genc</h1>
+  <p class="lead">Computer science educator and AI researcher. I build open-source AI research teams in which models from different vendors debate, brainstorm and test ideas in calibrated simulated worlds, and audit each other so the results can be trusted.</p>
+  <div class="cta">
+    <a class="btn p" href="https://github.com/muratagenc">GitHub</a>
+    <a class="btn s" href="https://doi.org/10.5281/zenodo.25785655">Latest paper</a>
+  </div>
+</header>
+
+<section>
+  <h2>Background</h2>
+  <p class="sub">More than 12 years of university teaching across seven institutions and 31+ courses, from programming fundamentals to graduate theory, plus a training in psychology that shapes how I teach and how I design AI teams.</p>
+  <div class="two">
+    <div class="card"><div class="k">Teaching</div><h3>Computer science faculty</h3><p>Founding faculty member, School of Applied AI, Miles University (2026–). Adjunct faculty in computer science at Lewis University, NYIT, CUNY City Tech, SF Bay University, Pace University, Touro College and Iona College. Courses include Python, Java, C++, data structures, operating systems, networks, databases, programming languages, theoretical CS and data science.</p></div>
+    <div class="card"><div class="k">Research</div><h3>Multi-agent AI</h3><p>Multi-vendor LLM debate teams, agent-to-agent languages, audited AI research pipelines and physics-based simulated worlds. Earlier: computer and information research scientist at Columbia University, and R&amp;D electronics technician at Aselsan.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Publications</h2>
+  <ul class="tl">
+    <li><b>An audited AI research team with a calibrated simulated world: a solar-cell case study, and what the checks caught</b><span>Technical report v0.1, 2026 · <a href="https://doi.org/10.5281/zenodo.25785655">doi:10.5281/zenodo.25785655</a></span></li>
+    <li><b>Does a Multi-Model Debate Team Beat a Single Model on Small Coding Tasks? A Pilot Study of dtv8</b><span>Technical report v0.1, 2026 · <a href="https://doi.org/10.5281/zenodo.25737157">doi:10.5281/zenodo.25737157</a></span></li>
+    <li><b>Where Do the Tokens Go in Multi-Agent LLM Debate? A Cost Model, a Codebook Language (D8) and a Claim Ledger</b><span>Technical report v0.1, 2026 · <a href="https://doi.org/10.5281/zenodo.25709067">doi:10.5281/zenodo.25709067</a></span></li>
+  </ul>
+  <p class="sub" style="margin-top:14px">Written with AI co-contributors Claude (Anthropic), Grok (xAI) and Gemini (Google), credited openly.</p>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <ul class="tl">
+    <li><b>Doctor of Professional Studies, Computer Science (28 credits)</b><span>Pace University, New York</span></li>
+    <li><b>Master of Arts, Psychology</b><span>Pace University, New York</span></li>
+    <li><b>Master of Science, Information, Network &amp; Computer Security</b><span>New York Institute of Technology</span></li>
+    <li><b>Bachelor of Science, Computer Science</b><span>New York Institute of Technology</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Why open source</h2>
+  <p class="sub">Science moves faster when anyone can check it. Every project here is MIT licensed, with its data and its failures published, so that researchers and companies anywhere can take the ideas further.</p>
+  <div class="cta"><a class="btn p" href="/donate/">Support the work</a><a class="btn s" href="https://github.com/muratagenc/future_projects_in_queue">What's next</a></div>
+</section>
+
+<footer>
+  <p>GEKF Lab · <a href="/">Home</a> · <a href="https://github.com/muratagenc">github.com/muratagenc</a> · <a href="/donate/">Support our work</a></p>
+</footer>
+</div>
+<script>
+(()=>{const c=document.getElementById('net'),x=c.getContext('2d');let w,h,p=[];
+function r(){w=c.width=innerWidth;h=c.height=innerHeight;const n=Math.min(90,Math.floor(w*h/16000));p=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))}
+function f(){x.clearRect(0,0,w,h);for(const a of p){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1}
+for(let i=0;i<p.length;i++){for(let j=i+1;j<p.length;j++){const d=Math.hypot(p[i].x-p[j].x,p[i].y-p[j].y);if(d<130){x.strokeStyle=`rgba(129,140,248,${(1-d/130)*.35})`;x.beginPath();x.moveTo(p[i].x,p[i].y);x.lineTo(p[j].x,p[j].y);x.stroke()}}
+x.fillStyle='rgba(94,234,212,.8)';x.beginPath();x.arc(p[i].x,p[i].y,1.6,0,7);x.fill()}requestAnimationFrame(f)}
+addEventListener('resize',r);r();f()})();
+</script>
+</body>
+</html>
